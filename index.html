@@ -1147,6 +1147,7 @@ document.getElementById("bath-today").addEventListener("click", ()=>{
 document.getElementById("bath-save").addEventListener("click", ()=>{
   const v = bathDateEl.value;
   if(!v){ bathMsgEl.textContent = "날짜를 먼저 골라 주세요."; return; }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){ bathMsgEl.textContent = "날짜를 다시 골라 주세요."; return; }
   if(v > isoOf(new Date())){ bathMsgEl.textContent = "오늘 이후 날짜는 기록할 수 없어요."; return; }
   const d = loadCare();
   d.bath = v;
@@ -1154,6 +1155,8 @@ document.getElementById("bath-save").addEventListener("click", ()=>{
   bathMsgEl.textContent = "";
   renderBath();
 });
+
+bathDateEl.max = isoOf(new Date());
 
 renderCare();
 renderBath();
@@ -1200,7 +1203,7 @@ function saveShop(arr){
   try{ localStorage.setItem(SH_KEY, JSON.stringify(arr)); }catch(e){}
 }
 function frDays(item){
-  if(!item.exp) return null;
+  if(!item || !item.exp || !/^\d{4}-\d{2}-\d{2}$/.test(item.exp)) return null;
   const today = parseISO(isoOf(new Date()));
   return Math.round((parseISO(item.exp) - today) / 86400000);
 }
@@ -1315,8 +1318,10 @@ function renderShop(){
 document.getElementById("fr-add").addEventListener("click", ()=>{
   const name = frNameEl.value.trim();
   if(!name){ frMsg("품목명을 먼저 적어 주세요."); return; }
+  const raw = (frExpEl.value || "").trim();
+  if(raw && !/^\d{4}-\d{2}-\d{2}$/.test(raw)){ frMsg("소비기한을 다시 골라 주세요."); return; }
   const arr = loadFridge();
-  arr.push({id:uid(), name:name, place:frPlaceEl.value, exp:(frExpEl.value || null)});
+  arr.push({id:uid(), name:name, place:frPlaceEl.value, exp:(raw || null)});
   saveFridge(arr);
   frNameEl.value = "";
   frExpEl.value = "";
