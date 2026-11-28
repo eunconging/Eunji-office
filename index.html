@@ -77,18 +77,18 @@
 
   /* ---------- tabs ---------- */
   .tabs{
-    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;
-    padding:12px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
+    padding:10px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px;
   }
   .tab{
     border:1px solid var(--line);background:#FFFDF9;color:var(--ink-2);
-    border-radius:13px;padding:8px 1px 7px;min-width:0;
-    display:flex;flex-direction:column;align-items:center;gap:3px;
-    font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:-.45px;white-space:nowrap;
+    border-radius:12px;padding:7px 2px;min-width:0;
+    display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;
+    font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.45px;white-space:nowrap;
     box-shadow:0 2px 6px rgba(91,59,37,.05);cursor:pointer;
     transition:background .18s,color .18s,transform .12s,border-color .18s;
   }
-  .tab .ico{font-size:17px;line-height:1}
+  .tab .ico{font-size:14px;line-height:1}
   .tab:active{transform:scale(.97)}
   .tab[aria-selected="true"]{
     background:linear-gradient(160deg,#6B4529,#4F3220);
@@ -277,6 +277,44 @@
   .bathbadge{color:var(--green)!important;background:var(--green-soft);border:1px solid #D9E6CD;border-radius:999px;padding:3px 9px}
   .bathmsg{margin-top:8px;font-size:11.5px;font-weight:700;color:#A9522C;letter-spacing:-.25px}
 
+  /* ---------- fridge ---------- */
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
+  .filters .chip{font-family:inherit;cursor:pointer}
+  .fitem{display:flex;align-items:center;gap:8px;padding:11px 0;border-top:1px dashed #EDE5D6}
+  .fitem:first-of-type{border-top:0}
+  .fmain{flex:1;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .fname{font-size:13px;font-weight:800;letter-spacing:-.3px;line-height:1.4}
+  .fplace{font-size:10px;font-weight:800;color:var(--ink-2);background:#F4EDE0;border:1px solid #EADFCC;border-radius:999px;padding:2px 7px}
+  .fdd{font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;border:1px solid}
+  .fdd.red{color:#A9522C;background:#FBEAE1;border-color:#F3D5C6}
+  .fdd.warn{color:#946222;background:#FBF1DF;border-color:#EFDCBC}
+  .fdd.ok{color:var(--green);background:var(--green-soft);border-color:#D9E6CD}
+  .fdd.none{color:var(--ink-3);background:#F5EFE4;border-color:#EDE5D6}
+  .facts{display:flex;gap:4px;flex:0 0 auto}
+  .mini{
+    border:1px solid var(--line);background:#FFFDF9;border-radius:10px;padding:5px 7px;
+    font-family:inherit;font-size:10.5px;font-weight:800;color:var(--ink-2);cursor:pointer;white-space:nowrap;
+  }
+  .mini:active{transform:scale(.96)}
+  .mini.cart{color:#4C6B3B;border-color:#D5E4C8;background:#F4F8EF}
+  .mini.del{color:var(--ink-3);padding:5px 6px}
+  .fin,.fsel{
+    width:100%;border:1px solid var(--line);border-radius:12px;background:#FFFDF9;padding:10px 11px;
+    font-family:inherit;font-size:12.5px;color:var(--ink);outline:none;min-width:0;
+  }
+  .fin:focus,.fsel:focus{border-color:var(--wood-soft);box-shadow:0 0 0 3px rgba(201,174,144,.22)}
+  .addrow2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+  .status1{margin-top:8px;font-size:11.5px;font-weight:800;color:var(--green);letter-spacing:-.25px;min-height:1px}
+  .sitem{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px dashed #EDE5D6}
+  .sitem:first-of-type{border-top:0}
+  .schk{
+    width:23px;height:23px;flex:0 0 23px;border-radius:8px;border:1.5px solid #D9CDB9;background:#FFFDF9;
+    display:grid;place-items:center;font-size:12px;color:#fff;cursor:pointer;font-family:inherit;
+  }
+  .schk.on{background:var(--green-2);border-color:var(--green-2)}
+  .sname{flex:1;min-width:0;font-size:13px;font-weight:700;letter-spacing:-.3px;line-height:1.5;word-break:break-word}
+  .sitem.done .sname{color:var(--ink-3);text-decoration:line-through}
+
   /* ---------- memo ---------- */
   textarea{
     width:100%;min-height:78px;resize:vertical;
@@ -368,9 +406,10 @@
       <div class="status"><span class="dot"></span>가동중</div>
     </div>
     <nav class="tabs" role="tablist" aria-label="비서실 메뉴">
-      <button class="tab" role="tab" aria-selected="true" data-tab="map"><span class="ico">🗺️</span>오피스</button>
+      <button class="tab" role="tab" aria-selected="true" data-tab="map"><span class="ico">🗺️</span>오피스 맵</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="cal"><span class="ico">📅</span>캘린더</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="care"><span class="ico">🐶</span>케어</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="fridge"><span class="ico">🧊</span>냉장고</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="meeting"><span class="ico">💬</span>회의실</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="work"><span class="ico">📋</span>작업실</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="status"><span class="ico">📊</span>비서현황</button>
@@ -481,6 +520,49 @@
       <div class="btnrow"><button class="btn" id="bath-today">오늘 목욕했어요 🛁</button></div>
       <div class="bathmsg" id="bath-msg"></div>
       <div class="note">🐾 기록은 은지님 기기 브라우저(localStorage)에만 저장되고 어디로도 전송되지 않아요.</div>
+    </div>
+  </section>
+
+  <!-- ================= 냉장고 ================= -->
+  <section class="tabpanel" id="panel-fridge" role="tabpanel">
+    <div class="card">
+      <span class="eyebrow">🧊 냉장고 정리판</span>
+      <h2 class="big">먼저 먹을 것부터</h2>
+      <p class="sub">소비기한이 가까운 순서로 자동 정렬돼요. 다 먹은 건 바로 빼고, 필요한 건 장보기에 담아 두세요.</p>
+    </div>
+
+    <div class="card">
+      <div class="filters" id="fr-filters"></div>
+      <div id="fr-list"></div>
+      <div class="addrow2" style="margin-top:12px">
+        <input class="fin" id="fr-name" placeholder="품목명 (예: 우유)" aria-label="품목명">
+        <select class="fsel" id="fr-place" aria-label="보관 위치">
+          <option value="냉장">냉장</option>
+          <option value="냉동">냉동</option>
+          <option value="실온">실온</option>
+        </select>
+      </div>
+      <div class="addrow2">
+        <input class="fin" type="date" id="fr-exp" aria-label="소비기한">
+        <button class="btn" id="fr-add">냉장고에 추가</button>
+      </div>
+      <div class="status1" id="fr-msg"></div>
+      <div class="note">💡 영수증이나 냉장고 사진을 피클 채팅에 보내면 제가 대신 정리해 올려드릴 수도 있어요!</div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🛒 다음 장보기</span>
+      <h2 class="big" style="font-size:18px">살 것 메모</h2>
+      <p class="sub">장볼 때 톡톡 체크하고, 다 사면 완료 항목만 비우면 돼요.</p>
+      <div class="addrow2" style="margin-top:12px">
+        <input class="fin" id="sh-name" placeholder="살 것 (예: 계란)" aria-label="살 것">
+        <button class="btn" id="sh-add">추가</button>
+      </div>
+      <div id="sh-list" style="margin-top:8px"></div>
+      <div class="btnrow">
+        <button class="btn ghost" id="sh-clear">완료 항목 비우기</button>
+      </div>
+      <div class="status1" id="sh-msg"></div>
     </div>
   </section>
 
@@ -1075,6 +1157,197 @@ document.getElementById("bath-save").addEventListener("click", ()=>{
 
 renderCare();
 renderBath();
+
+/* ============ 냉장고 정리판 ============ */
+const FR_KEY = "eunji-fridge-v1";
+const SH_KEY = "eunji-shopping-v1";
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function frSeed(){
+  const t = new Date();
+  const d = n => { const x = new Date(t); x.setDate(x.getDate()+n); return isoOf(x); };
+  return [
+    {id:uid(), name:"우유", place:"냉장", exp:d(2)},
+    {id:uid(), name:"두부", place:"냉장", exp:d(4)},
+    {id:uid(), name:"대패삼겹살", place:"냉동", exp:d(25)},
+    {id:uid(), name:"만두", place:"냉동", exp:d(45)},
+    {id:uid(), name:"즉석밥", place:"실온", exp:d(120)},
+    {id:uid(), name:"참기름", place:"실온", exp:null}
+  ];
+}
+function loadFridge(){
+  try{
+    const raw = localStorage.getItem(FR_KEY);
+    if(raw === null){
+      const seed = frSeed();
+      localStorage.setItem(FR_KEY, JSON.stringify(seed));
+      return seed;
+    }
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
+}
+function saveFridge(arr){
+  try{ localStorage.setItem(FR_KEY, JSON.stringify(arr)); }catch(e){}
+}
+function loadShop(){
+  try{
+    const raw = localStorage.getItem(SH_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
+}
+function saveShop(arr){
+  try{ localStorage.setItem(SH_KEY, JSON.stringify(arr)); }catch(e){}
+}
+function frDays(item){
+  if(!item.exp) return null;
+  const today = parseISO(isoOf(new Date()));
+  return Math.round((parseISO(item.exp) - today) / 86400000);
+}
+function ddBadge(item){
+  const n = frDays(item);
+  if(n === null) return '<span class="fdd none">기한 없음</span>';
+  if(n < 0) return '<span class="fdd red">'+Math.abs(n)+'일 지남</span>';
+  if(n === 0) return '<span class="fdd red">D-day</span>';
+  const cls = n <= 2 ? "red" : (n <= 5 ? "warn" : "ok");
+  return '<span class="fdd '+cls+'">D-'+n+'</span>';
+}
+
+const frFiltersEl = document.getElementById("fr-filters");
+const frListEl = document.getElementById("fr-list");
+const frMsgEl = document.getElementById("fr-msg");
+const frNameEl = document.getElementById("fr-name");
+const frPlaceEl = document.getElementById("fr-place");
+const frExpEl = document.getElementById("fr-exp");
+const shListEl = document.getElementById("sh-list");
+const shMsgEl = document.getElementById("sh-msg");
+const shNameEl = document.getElementById("sh-name");
+let frFilter = "전체";
+let frMsgTimer = null, shMsgTimer = null;
+function frMsg(t){ frMsgEl.textContent = t; clearTimeout(frMsgTimer); frMsgTimer = setTimeout(()=>{ frMsgEl.textContent = ""; }, 2600); }
+function shMsg(t){ shMsgEl.textContent = t; clearTimeout(shMsgTimer); shMsgTimer = setTimeout(()=>{ shMsgEl.textContent = ""; }, 2600); }
+
+function renderFridge(){
+  frFiltersEl.innerHTML = ["전체","냉장","냉동","실온"].map(p =>
+    '<button class="chip'+(frFilter===p?" on":"")+'" data-p="'+p+'">'+p+'</button>').join("");
+  frFiltersEl.querySelectorAll(".chip").forEach(b=>{
+    b.addEventListener("click", ()=>{ frFilter = b.dataset.p; renderFridge(); });
+  });
+
+  const all = loadFridge();
+  const list = frFilter === "전체" ? all.slice() : all.filter(it => it.place === frFilter);
+  list.sort((a,b)=>{
+    const na = frDays(a), nb = frDays(b);
+    if(na === null && nb === null) return a.name.localeCompare(b.name);
+    if(na === null) return 1;
+    if(nb === null) return -1;
+    return na - nb;
+  });
+
+  frListEl.innerHTML = list.length ? list.map(it =>
+    '<div class="fitem"><div class="fmain"><span class="fname">'+escapeHtml(it.name)+'</span>'+
+    '<span class="fplace">'+it.place+'</span>'+ddBadge(it)+'</div>'+
+    '<div class="facts">'+
+    '<button class="mini cart" data-cart="'+it.id+'">🛒 담기</button>'+
+    '<button class="mini del" data-eat="'+it.id+'">다 먹음</button></div></div>').join("")
+    : '<div class="empty">'+(frFilter === "전체" ? "냉장고가 비었어요. 아래에서 바로 추가할 수 있어요." : "이 칸에 담긴 게 없어요")+'</div>';
+
+  frListEl.querySelectorAll("[data-cart]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const id = b.dataset.cart;
+      const arr = loadFridge();
+      const item = arr.find(x => x.id === id);
+      if(!item) return;
+      const shop = loadShop();
+      const nm = item.name.trim();
+      if(!shop.some(s => s.name.trim() === nm)){
+        shop.push({id:uid(), name:nm, done:false});
+        saveShop(shop);
+      }
+      saveFridge(arr.filter(x => x.id !== id));
+      frMsg("‘"+nm+"’을 장보기에 담았어요.");
+      renderFridge();
+      renderShop();
+    });
+  });
+  frListEl.querySelectorAll("[data-eat]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const id = b.dataset.eat;
+      const arr = loadFridge();
+      const item = arr.find(x => x.id === id);
+      if(!item) return;
+      saveFridge(arr.filter(x => x.id !== id));
+      frMsg("‘"+item.name+"’ 다 먹음으로 뺐어요.");
+      renderFridge();
+    });
+  });
+}
+
+function renderShop(){
+  const arr = loadShop();
+  shListEl.innerHTML = arr.length ? arr.map(it =>
+    '<div class="sitem'+(it.done?" done":"")+'">'+
+    '<button class="schk'+(it.done?" on":"")+'" data-toggle="'+it.id+'" aria-label="살 것 체크" aria-pressed="'+(it.done?"true":"false")+'">'+(it.done?"✓":"")+'</button>'+
+    '<span class="sname">'+escapeHtml(it.name)+'</span>'+
+    '<button class="mini del" data-del="'+it.id+'" aria-label="삭제">✕</button></div>').join("")
+    : '<div class="empty">살 것이 없어요. 냉장고에서 [🛒 담기]를 눌러도 바로 담겨요.</div>';
+
+  shListEl.querySelectorAll("[data-toggle]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const id = b.dataset.toggle;
+      const arr2 = loadShop();
+      const it = arr2.find(x => x.id === id);
+      if(!it) return;
+      it.done = !it.done;
+      saveShop(arr2);
+      renderShop();
+    });
+  });
+  shListEl.querySelectorAll("[data-del]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const id = b.dataset.del;
+      saveShop(loadShop().filter(x => x.id !== id));
+      renderShop();
+    });
+  });
+}
+
+document.getElementById("fr-add").addEventListener("click", ()=>{
+  const name = frNameEl.value.trim();
+  if(!name){ frMsg("품목명을 먼저 적어 주세요."); return; }
+  const arr = loadFridge();
+  arr.push({id:uid(), name:name, place:frPlaceEl.value, exp:(frExpEl.value || null)});
+  saveFridge(arr);
+  frNameEl.value = "";
+  frExpEl.value = "";
+  frMsg("‘"+name+"’을 냉장고에 담았어요.");
+  renderFridge();
+});
+frNameEl.addEventListener("keydown", e=>{ if(e.key === "Enter"){ e.preventDefault(); document.getElementById("fr-add").click(); } });
+
+document.getElementById("sh-add").addEventListener("click", ()=>{
+  const name = shNameEl.value.trim();
+  if(!name){ shMsg("살 것을 적어 주세요."); return; }
+  const arr = loadShop();
+  if(arr.some(s => s.name.trim() === name)){ shMsg("이미 장보기에 있어요."); return; }
+  arr.push({id:uid(), name:name, done:false});
+  saveShop(arr);
+  shNameEl.value = "";
+  shMsg("‘"+name+"’을 담았어요.");
+  renderShop();
+});
+shNameEl.addEventListener("keydown", e=>{ if(e.key === "Enter"){ e.preventDefault(); document.getElementById("sh-add").click(); } });
+document.getElementById("sh-clear").addEventListener("click", ()=>{
+  const arr = loadShop();
+  const done = arr.filter(x => x.done).length;
+  if(!done){ shMsg("비울 완료 항목이 없어요."); return; }
+  saveShop(arr.filter(x => !x.done));
+  shMsg(done+"개를 비웠어요.");
+  renderShop();
+});
+
+renderFridge();
+renderShop();
 
 /* ============ bottom sheet ============ */
 const scrim = document.getElementById("scrim");
