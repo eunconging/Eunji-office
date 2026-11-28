@@ -238,35 +238,80 @@
   .upcoming .dday:active{opacity:.7}
 
   /* ---------- care ---------- */
-  .caregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
-  .carebtn{
-    display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 3px 11px;
-    border:1px solid var(--line);border-radius:18px;background:#FFFDF9;font-family:inherit;
-    cursor:pointer;box-shadow:0 2px 8px rgba(91,59,37,.05);
-    transition:background .16s,border-color .16s,transform .1s;
+  .caredate{display:flex;align-items:center;gap:6px;margin-top:13px}
+  .cdnav{
+    width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;
+    border:1px solid var(--line);border-radius:12px;background:#FFFDF9;
+    font-family:inherit;font-size:12px;font-weight:800;color:var(--wood-2);line-height:1;padding:0;
+    cursor:pointer;box-shadow:0 2px 6px rgba(91,59,37,.05);transition:opacity .15s,transform .1s;
   }
-  .carebtn:active{transform:scale(.97)}
-  .carebtn .cemo{font-size:23px;line-height:1}
-  .carebtn .cname{font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
-  .carebtn .cstate{font-size:10px;font-weight:800;color:var(--ink-3);letter-spacing:-.2px}
-  .carebtn.done{background:var(--green-soft);border-color:#D5E4C8}
-  .carebtn.done .cname,.carebtn.done .cstate{color:var(--green)}
+  .cdnav:active{transform:scale(.95)}
+  .cdnav.off{opacity:.3;cursor:default;box-shadow:none}
+  .cdlabel{
+    flex:1;min-width:0;height:34px;display:flex;align-items:center;justify-content:center;gap:5px;
+    border:1px solid var(--line);border-radius:12px;background:#FBF6EC;padding:0 8px;
+    font-family:inherit;font-size:12.5px;font-weight:800;color:var(--wood);letter-spacing:-.45px;cursor:pointer;
+  }
+  .cdlabel .hint{
+    font-size:10px;font-weight:800;color:var(--wood-2);background:#F0E3CD;
+    border-radius:999px;padding:2px 7px;letter-spacing:-.2px;
+  }
+  .careitem{
+    border:1px solid var(--line);border-radius:18px;background:#FFFDF9;padding:9px 10px 10px;
+    margin-top:9px;box-shadow:0 2px 8px rgba(91,59,37,.05);
+    transition:background .16s,border-color .16s;
+  }
+  .careitem.done{background:var(--green-soft);border-color:#D5E4C8}
+  .carehead{
+    display:flex;align-items:center;gap:9px;width:100%;border:0;background:transparent;
+    font-family:inherit;padding:2px 2px 3px;cursor:pointer;text-align:left;
+  }
+  .carehead .cemo{font-size:21px;line-height:1}
+  .carehead .ctxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .carehead .cname{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+  .carehead .cstate{font-size:10.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.2px}
+  .careitem.done .carehead .cname,.careitem.done .carehead .cstate{color:var(--green)}
+  .carehead .ccheck{
+    width:22px;height:22px;flex:0 0 22px;border-radius:50%;border:1px solid #E2D9C9;background:#FFF;
+    display:grid;place-items:center;font-size:11px;font-weight:900;color:transparent;line-height:1;
+  }
+  .careitem.done .carehead .ccheck{background:var(--green);border-color:var(--green);color:#fff}
+  .cchiprow{display:flex;flex-wrap:wrap;gap:5px;padding-left:30px}
+  .cchip{
+    border:1px solid #E7DFD0;background:#FFFDF9;border-radius:999px;padding:5px 11px;
+    font-family:inherit;font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:-.2px;
+    cursor:pointer;transition:background .14s,border-color .14s,color .14s,transform .1s;
+  }
+  .cchip:active{transform:scale(.96)}
+  .cchip.on{background:#fff;border-color:var(--green-2);color:var(--green);box-shadow:0 0 0 2px rgba(110,155,87,.14)}
   .caresum{
-    margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;
-    background:#F7F1E6;border:1px solid #EEE3D2;border-radius:14px;padding:10px 12px;
-    font-size:12px;font-weight:800;color:#7A5436;letter-spacing:-.25px;
+    margin-top:12px;background:#F7F1E6;border:1px solid #EEE3D2;border-radius:14px;
+    padding:10px 12px;letter-spacing:-.25px;
   }
+  .caresum .csrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:#7A5436}
   .caresum .st{color:var(--ink-2);font-weight:700;font-size:11.5px}
-  .careweek{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
-  .wk{display:flex;flex-direction:column;align-items:center;gap:5px}
-  .wk .wn{font-size:10px;font-weight:800;color:var(--ink-3)}
+  .caresum .csdetail{margin-top:5px;font-size:10.8px;font-weight:700;color:#8E6B4B;line-height:1.5}
+  .careweek{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+  .wk{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .wk .wn{font-size:10px;font-weight:800;color:var(--ink-3);letter-spacing:-.2px}
+  .wk .wn b{margin-left:2px;font-weight:700;color:#C3B6A2}
   .wk .wc{
-    width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
-    font-size:11px;font-weight:800;background:#F5EFE4;color:var(--ink-3);border:1px solid #EDE5D6;
+    width:100%;max-width:34px;height:29px;border-radius:10px;display:grid;place-items:center;
+    font-family:inherit;font-size:11px;font-weight:800;padding:0;
+    background:#F5EFE4;color:var(--ink-3);border:1px solid #EDE5D6;cursor:pointer;
   }
   .wk .wc.part{background:#FBF1DF;color:#946222;border-color:#EFDCBC}
   .wk .wc.full{background:var(--green-soft);color:var(--green);border-color:#D5E4C8}
   .wk .wc.today{box-shadow:0 0 0 2px rgba(201,174,144,.5)}
+  .wk .wc.sel{outline:2px solid var(--wood);outline-offset:1px}
+  .carememo{margin-top:12px;padding-top:11px;border-top:1px dashed #EDE5D6}
+  .carememo .lb{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:10.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.2px}
+  .carememo input{
+    width:100%;border:1px solid var(--line);border-radius:12px;background:#FFFDF9;padding:9px 11px;
+    font-family:inherit;font-size:12.5px;color:var(--ink);outline:none;letter-spacing:-.2px;
+  }
+  .carememo input::placeholder{color:#C3B6A2}
+  .carememo input:focus{border-color:var(--wood-soft);box-shadow:0 0 0 3px rgba(201,174,144,.22)}
   .bathinfo{margin:6px 0 10px;font-size:12.5px;color:var(--ink-2);line-height:1.6;letter-spacing:-.25px}
   .bathrow{display:flex;gap:8px;align-items:center}
   .bathrow input[type=date]{
@@ -503,11 +548,23 @@
   <section class="tabpanel" id="panel-care" role="tabpanel">
     <div class="card">
       <span class="eyebrow">🐶 반려견 케어</span>
-      <h2 class="big">오늘 케어 체크</h2>
-      <p class="sub">툭 누르면 체크돼요. 자정이 지나면 오늘 체크는 새로 시작하고, 기록은 이 기기에만 저장돼요.</p>
-      <div class="caregrid" id="care-checks"></div>
-      <div class="caresum"><span id="care-today">오늘 0/3</span><span class="st" id="care-streak">–</span></div>
+      <h2 class="big">케어 체크</h2>
+      <p class="sub">툭 누르면 체크돼요. ◀ ▶나 최근 7일 칸을 눌러 지난 날짜도 고칠 수 있고, 기록은 이 기기에만 저장돼요.</p>
+      <div class="caredate">
+        <button class="cdnav" id="care-prev" aria-label="이전 날짜">◀</button>
+        <button class="cdlabel" id="care-datelabel"><span id="care-datetext">오늘</span></button>
+        <button class="cdnav" id="care-next" aria-label="다음 날짜">▶</button>
+      </div>
+      <div id="care-checks"></div>
+      <div class="caresum">
+        <div class="csrow"><span id="care-today">0/3</span><span class="st" id="care-streak">–</span></div>
+        <div class="csdetail" id="care-detail"></div>
+      </div>
       <div class="careweek" id="care-week"></div>
+      <div class="carememo">
+        <div class="lb"><span>✏️ 한 줄 메모</span><span id="care-memo-state">선택 · 비워둬도 돼요</span></div>
+        <input type="text" id="care-memo" maxlength="80" placeholder="예: 특이사항 메모" aria-label="케어 메모">
+      </div>
     </div>
 
     <div class="card">
@@ -788,6 +845,7 @@ tabs.forEach(t=>{
     tabs.forEach(o=>o.setAttribute("aria-selected", o===t ? "true":"false"));
     document.querySelectorAll(".tabpanel").forEach(p=>p.classList.remove("active"));
     document.getElementById("panel-"+t.dataset.tab).classList.add("active");
+    if(t.dataset.tab === "care"){ renderCare(); renderBath(); }
     window.scrollTo({top:0,behavior:"smooth"});
   });
 });
@@ -1032,70 +1090,153 @@ renderCal();
 
 /* ============ 반려견 케어 ============ */
 const CARE_KEY = "eunji-care-v1";
+const CARE_SUPPS = ["관절","유산균","오메가3"];
 const CARE_ITEMS = [
-  {k:"walk", emo:"🐾", name:"산책"},
-  {k:"teeth", emo:"🪥", name:"양치"},
-  {k:"supp", emo:"💊", name:"영양제"}
+  {k:"walk", emo:"🐾", name:"산책", kind:"count"},
+  {k:"teeth", emo:"🪥", name:"양치", kind:"count"},
+  {k:"supp", emo:"💊", name:"영양제", kind:"tags"}
 ];
+const CARE_MAX_BACK = 60;    // 최근 60일까지 거슬러 고칠 수 있어요
+const CARE_KEEP_DAYS = 180;  // 180일이 지난 기록만 정리
+let careSel = isoOf(new Date());
+let careMemoOwner = careSel;
 const careChecksEl = document.getElementById("care-checks");
 const careTodayEl = document.getElementById("care-today");
 const careStreakEl = document.getElementById("care-streak");
+const careDetailEl = document.getElementById("care-detail");
 const careWeekEl = document.getElementById("care-week");
+const carePrevEl = document.getElementById("care-prev");
+const careNextEl = document.getElementById("care-next");
+const careDatelabelEl = document.getElementById("care-datelabel");
+const careMemoEl = document.getElementById("care-memo");
+const careMemoStateEl = document.getElementById("care-memo-state");
 const bathDdayEl = document.getElementById("bath-dday");
 const bathInfoEl = document.getElementById("bath-info");
 const bathDateEl = document.getElementById("bath-date");
 const bathMsgEl = document.getElementById("bath-msg");
 
+function careNum(v){
+  if(v === true) return 1;
+  if(typeof v === "number" && isFinite(v)) return Math.max(0, Math.min(3, Math.round(v)));
+  if(typeof v === "string" && /^[1-3]$/.test(v)) return +v;
+  return 0;
+}
+// 기존 저장본({walk:true})도 안전하게 새 형식으로 바꿔서 읽어요
+function normDay(raw){
+  const src = (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+  const tags = Array.isArray(src.suppTags) ? src.suppTags : [];
+  const day = {
+    walk: careNum(src.walk),
+    teeth: careNum(src.teeth),
+    suppTags: CARE_SUPPS.filter(t => tags.indexOf(t) >= 0),
+    supp: false,
+    memo: (typeof src.memo === "string") ? src.memo.slice(0,80) : ""
+  };
+  day.supp = (src.supp === true || src.supp === 1) || day.suppTags.length > 0;
+  return day;
+}
 function loadCare(){
   try{
     const raw = localStorage.getItem(CARE_KEY);
     const o = raw ? JSON.parse(raw) : null;
-    return {
-      days: (o && o.days && typeof o.days === "object") ? o.days : {},
-      bath: (o && typeof o.bath === "string") ? o.bath : null
-    };
+    const days = (o && o.days && typeof o.days === "object" && !Array.isArray(o.days)) ? o.days : {};
+    return { days: days, bath: (o && typeof o.bath === "string") ? o.bath : null };
   }catch(e){ return {days:{}, bath:null}; }
 }
 function saveCare(o){
   try{ localStorage.setItem(CARE_KEY, JSON.stringify(o)); }catch(e){}
 }
+function careDay(data, iso){ return normDay(data.days[iso]); }
+function careDone(day, k){ return k === "supp" ? !!day.supp : day[k] > 0; }
 function careCount(days, iso){
-  const m = days[iso] || {};
-  return CARE_ITEMS.filter(it => m[it.k]).length;
+  const day = normDay(days[iso]);
+  return CARE_ITEMS.filter(it => careDone(day, it.k)).length;
 }
 function careAllDone(days, iso){ return careCount(days, iso) === CARE_ITEMS.length; }
+function careIsEmpty(day){ return !day.walk && !day.teeth && !day.supp && !day.memo; }
+function carePrune(days){
+  const keepFrom = isoOf(new Date(Date.now() - CARE_KEEP_DAYS*86400000));
+  Object.keys(days).forEach(k => {
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(k) || k < keepFrom) delete days[k];
+  });
+}
+function careWrite(mut){
+  const d = loadCare();
+  const day = mut(normDay(d.days[careSel]));
+  if(careIsEmpty(day)) delete d.days[careSel]; else d.days[careSel] = day;
+  carePrune(d.days);
+  saveCare(d);
+  renderCare();
+}
+function careShift(iso, delta){
+  const dt = parseISO(iso); dt.setDate(dt.getDate()+delta); return isoOf(dt);
+}
+function careDateInfo(iso){
+  const t = isoOf(new Date());
+  const y = careShift(t, -1);
+  const dt = parseISO(iso);
+  const md = (dt.getMonth()+1)+"."+dt.getDate();
+  const md2 = (dt.getMonth()+1)+"월 "+dt.getDate()+"일";
+  const dow = CAL_DOW[dt.getDay()];
+  if(iso === t) return {main:"오늘 · "+md+" ("+dow+")", incard:"오늘", long:md2+" "+dow+"요일", hint:""};
+  if(iso === y) return {main:"어제 · "+md+" ("+dow+")", incard:"어제", long:md2+" "+dow+"요일", hint:"오늘로"};
+  return {main:md+" ("+dow+")", incard:md, long:md2+" "+dow+"요일", hint:"오늘로"};
+}
 
 function renderCare(){
   const data = loadCare();
   const tISO = isoOf(new Date());
-  const tm = data.days[tISO] || {};
+  const minISO = careShift(tISO, -CARE_MAX_BACK);
+  if(careSel > tISO) careSel = tISO;
+  if(careSel < minISO) careSel = minISO;
+  const day = careDay(data, careSel);
+  const info = careDateInfo(careSel);
 
+  /* 날짜 이동 헤더 */
+  careDatelabelEl.innerHTML = '<span>'+info.main+'</span>'+(info.hint ? '<span class="hint">'+info.hint+'</span>' : '');
+  careDatelabelEl.setAttribute("aria-label", info.long + " · 오늘로 돌아가기");
+  carePrevEl.classList.toggle("off", careSel <= minISO);
+  careNextEl.classList.toggle("off", careSel >= tISO);
+  carePrevEl.disabled = careSel <= minISO;
+  careNextEl.disabled = careSel >= tISO;
+
+  /* 항목 + 선택 칩 */
   careChecksEl.innerHTML = CARE_ITEMS.map(it => {
-    const on = !!tm[it.k];
-    return '<button class="carebtn'+(on?" done":"")+'" data-k="'+it.k+'" aria-pressed="'+(on?"true":"false")+'">'+
-      '<span class="cemo">'+it.emo+'</span><span class="cname">'+it.name+'</span>'+
-      '<span class="cstate">'+(on?"완료 ✓":"눌러서 체크")+'</span></button>';
+    const done = careDone(day, it.k);
+    let chips, state;
+    if(it.kind === "tags"){
+      chips = CARE_SUPPS.map(t => {
+        const on = day.suppTags.indexOf(t) >= 0;
+        return '<button class="cchip'+(on?" on":"")+'" data-act="tag" data-k="supp" data-tag2="'+t+'" aria-pressed="'+(on?"true":"false")+'">'+t+'</button>';
+      }).join("");
+      state = day.supp ? (day.suppTags.length ? day.suppTags.join(" · ")+" ✓" : "완료 ✓") : "눌러서 체크";
+    }else{
+      chips = [1,2,3].map(n => {
+        const on = day[it.k] === n;
+        return '<button class="cchip'+(on?" on":"")+'" data-act="count" data-k="'+it.k+'" data-n="'+n+'" aria-pressed="'+(on?"true":"false")+'">'+n+"회</button>";
+      }).join("");
+      state = day[it.k] > 0 ? day[it.k]+"회 완료 ✓" : "눌러서 체크";
+    }
+    return '<div class="careitem'+(done?" done":"")+'">'+
+      '<button class="carehead" data-act="head" data-k="'+it.k+'" aria-pressed="'+(done?"true":"false")+'" aria-label="'+it.name+' '+(done?"체크 해제":"체크")+'">'+
+        '<span class="cemo">'+it.emo+'</span>'+
+        '<span class="ctxt"><span class="cname">'+it.name+'</span><span class="cstate">'+state+'</span></span>'+
+        '<span class="ccheck" aria-hidden="true">✓</span>'+
+      '</button>'+
+      '<div class="cchiprow">'+chips+'</div></div>';
   }).join("");
-  careChecksEl.querySelectorAll(".carebtn").forEach(b=>{
-    b.addEventListener("click", ()=>{
-      const d = loadCare();
-      const t = isoOf(new Date());
-      const m = Object.assign({}, d.days[t] || {});
-      const k = b.dataset.k;
-      if(m[k]) delete m[k]; else m[k] = true;
-      d.days[t] = m;
-      // 60일이 지난 기록은 정리
-      const keepFrom = isoOf(new Date(Date.now() - 60*86400000));
-      Object.keys(d.days).forEach(day => { if(day < keepFrom) delete d.days[day]; });
-      saveCare(d);
-      renderCare();
-    });
-  });
 
-  const done = careCount(data.days, tISO);
-  careTodayEl.textContent = "오늘 "+done+"/"+CARE_ITEMS.length;
+  /* 요약 */
+  const done = careCount(data.days, careSel);
+  careTodayEl.textContent = info.incard+" "+done+"/"+CARE_ITEMS.length;
+  const parts = [];
+  if(day.walk) parts.push("산책 "+day.walk+"회");
+  if(day.teeth) parts.push("양치 "+day.teeth+"회");
+  if(day.supp) parts.push("영양제 "+(day.suppTags.length ? day.suppTags.join("+") : "완료"));
+  careDetailEl.textContent = parts.length ? parts.join(" · ") : "아직 체크한 항목이 없어요";
 
-  let d0 = new Date();
+  /* 연속 일수 */
+  let d0 = parseISO(tISO);
   if(!careAllDone(data.days, tISO)) d0.setDate(d0.getDate()-1);
   let streak = 0;
   while(streak < 400 && careAllDone(data.days, isoOf(d0))){
@@ -1108,18 +1249,84 @@ function renderCare(){
     careStreakEl.textContent = streak ? "🔥 어제까지 "+streak+"일 연속" : "🔥 오늘부터 다시";
   }
 
+  /* 최근 7일 (누르면 그 날짜로 이동) */
   let wk = "";
   for(let i=6;i>=0;i--){
-    const dt = new Date();
-    dt.setDate(dt.getDate()-i);
+    const dt = parseISO(careShift(tISO, -i));
     const k = isoOf(dt);
     const cnt = careCount(data.days, k);
     const cls = cnt === CARE_ITEMS.length ? "full" : (cnt > 0 ? "part" : "");
-    wk += '<div class="wk"><span class="wn">'+CAL_DOW[dt.getDay()]+'</span>'+
-      '<span class="wc '+cls+(k===tISO?" today":"")+'">'+(cnt ? cnt : "·")+'</span></div>';
+    wk += '<div class="wk"><span class="wn">'+CAL_DOW[dt.getDay()]+'<b>'+dt.getDate()+'</b></span>'+
+      '<button class="wc '+cls+(k===tISO?" today":"")+(k===careSel?" sel":"")+'" data-d="'+k+'" aria-label="'+(dt.getMonth()+1)+'월 '+dt.getDate()+'일 케어 기록">'+(cnt ? cnt : "·")+'</button></div>';
   }
   careWeekEl.innerHTML = wk;
+
+  /* 한 줄 메모 */
+  if(document.activeElement !== careMemoEl){
+    careMemoEl.value = day.memo || "";
+    careMemoOwner = careSel;
+    careMemoStateEl.textContent = day.memo ? "저장됨" : "선택 · 비워둬도 돼요";
+  }
 }
+
+careChecksEl.addEventListener("click", (e)=>{
+  const b = e.target.closest("button[data-act]");
+  if(!b) return;
+  const k = b.dataset.k;
+  const act = b.dataset.act;
+  if(act === "head"){
+    careWrite(day=>{
+      if(k === "supp"){
+        const on = !day.supp;
+        day.supp = on;
+        if(!on) day.suppTags = [];
+      }else{
+        day[k] = day[k] > 0 ? 0 : 1;
+      }
+      return day;
+    });
+  }else if(act === "count"){
+    const n = +b.dataset.n;
+    careWrite(day=>{ day[k] = (day[k] === n) ? 0 : n; return day; });
+  }else if(act === "tag"){
+    const tag = b.dataset.tag2;
+    careWrite(day=>{
+      const i = day.suppTags.indexOf(tag);
+      if(i >= 0) day.suppTags.splice(i, 1); else day.suppTags.push(tag);
+      day.suppTags = CARE_SUPPS.filter(t => day.suppTags.indexOf(t) >= 0);
+      day.supp = day.suppTags.length > 0;
+      return day;
+    });
+  }
+});
+
+careWeekEl.addEventListener("click", (e)=>{
+  const b = e.target.closest("button[data-d]");
+  if(!b) return;
+  careSaveMemo();
+  careSel = b.dataset.d;
+  renderCare();
+});
+
+carePrevEl.addEventListener("click", ()=>{ careSaveMemo(); careSel = careShift(careSel, -1); renderCare(); });
+careNextEl.addEventListener("click", ()=>{ careSaveMemo(); careSel = careShift(careSel, 1); renderCare(); });
+careDatelabelEl.addEventListener("click", ()=>{
+  careSaveMemo();
+  careSel = isoOf(new Date());
+  renderCare();
+});
+
+function careSaveMemo(){
+  const owner = careMemoOwner || careSel;
+  const d = loadCare();
+  const day = normDay(d.days[owner]);
+  day.memo = careMemoEl.value.slice(0, 80);
+  if(careIsEmpty(day)) delete d.days[owner]; else d.days[owner] = day;
+  saveCare(d);
+  careMemoStateEl.textContent = day.memo ? "저장됨" : "선택 · 비워둬도 돼요";
+}
+careMemoEl.addEventListener("input", careSaveMemo);
+careMemoEl.addEventListener("blur", careSaveMemo);
 
 function renderBath(){
   const d = loadCare();
