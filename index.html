@@ -209,7 +209,7 @@
     appearance:none;border:0;border-radius:14px;padding:12px 16px;
     font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer;
     background:linear-gradient(160deg,#6B4529,#4F3220);color:#FFF7EC;
-    box-shadow:0 6px 16px rgba(79,50,32,.22);
+    box-shadow:0 6px 16px rgba(79,50,32,.22);white-space:nowrap;
   }
   .btn:active{transform:scale(.98)}
   .btn.ghost{
@@ -247,7 +247,7 @@
   }
   .scrim.show{opacity:1;pointer-events:auto}
   .sheet{
-    position:fixed;left:0;right:0;bottom:0;z-index:70;
+    position:fixed;left:0;right:0;bottom:0;z-index:70;margin:0 auto;max-width:520px;
     background:linear-gradient(180deg,#FFFDF9,#FBF7EF);
     border-radius:26px 26px 0 0;
     box-shadow:0 -14px 40px rgba(47,38,32,.24);
@@ -384,7 +384,7 @@
       <textarea id="memo-input" placeholder="예) 금요일 오전에 문의 전화하기 / 소바바 도착하면 사진 찍기"></textarea>
       <div class="btnrow">
         <button class="btn" id="memo-add">메모 추가</button>
-        <button class="btn ghost" id="memo-clear" style="flex:0 0 92px">전체 지우기</button>
+        <button class="btn ghost" id="memo-clear" style="flex:0 0 auto">전체 지우기</button>
       </div>
       <div class="note">🔒 메모는 은지님 기기 브라우저(localStorage)에만 저장되고 어디로도 전송되지 않아요. 브라우저 기록을 지우면 함께 사라집니다.</div>
     </div>
@@ -394,7 +394,7 @@
 
   <footer>
     은지 비서실 · 피클 본부<br>
-    개인정보 보호를 위해 상세 계정·연락처·결제 정보는 담지 않았어요.
+    홈 화면에 추가하면 앱처럼 열려요 · 개인정보 보호를 위해 상세 계정·연락처·결제 정보는 담지 않았어요.
   </footer>
 </div>
 
@@ -516,8 +516,8 @@ const SCHED = [
 ];
 
 const STATUS = [
-  {h:"🎁 체험단", v:"당첨 4건", n:"후드 · 발난로 · 소바바 · 래플 3건 진행"},
-  {h:"💰 포인트", v:"9,890P+", n:"W컨셉 3,800P · CJ ONE 1,075P"},
+  {h:"🎁 체험단", v:"당첨 3건", n:"후드 · 발난로 · 소바바 / 래플 3건 진행"},
+  {h:"💰 포인트", v:"약 11,800P", n:"W컨셉 3,800P · 리뷰 적립 6,090원"},
   {h:"💅 네일", v:"발표 D-11", n:"12-10 합격자 발표 대기"},
   {h:"📋 행정", v:"12-11 만기", n:"자동차보험 비교 완료 · 결정 대기"},
   {h:"📅 일정", v:"11-30 집중", n:"발송 · 발표 4건이 같은 날"},
