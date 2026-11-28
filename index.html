@@ -77,18 +77,18 @@
 
   /* ---------- tabs ---------- */
   .tabs{
-    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;
+    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;
     padding:12px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px;
   }
   .tab{
     border:1px solid var(--line);background:#FFFDF9;color:var(--ink-2);
-    border-radius:14px;padding:9px 2px 8px;min-width:0;
+    border-radius:13px;padding:8px 1px 7px;min-width:0;
     display:flex;flex-direction:column;align-items:center;gap:3px;
-    font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:-.35px;white-space:nowrap;
+    font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:-.45px;white-space:nowrap;
     box-shadow:0 2px 6px rgba(91,59,37,.05);cursor:pointer;
     transition:background .18s,color .18s,transform .12s,border-color .18s;
   }
-  .tab .ico{font-size:18px;line-height:1}
+  .tab .ico{font-size:17px;line-height:1}
   .tab:active{transform:scale(.97)}
   .tab[aria-selected="true"]{
     background:linear-gradient(160deg,#6B4529,#4F3220);
@@ -237,6 +237,46 @@
   .upcoming .dday .l{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
   .upcoming .dday:active{opacity:.7}
 
+  /* ---------- care ---------- */
+  .caregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
+  .carebtn{
+    display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 3px 11px;
+    border:1px solid var(--line);border-radius:18px;background:#FFFDF9;font-family:inherit;
+    cursor:pointer;box-shadow:0 2px 8px rgba(91,59,37,.05);
+    transition:background .16s,border-color .16s,transform .1s;
+  }
+  .carebtn:active{transform:scale(.97)}
+  .carebtn .cemo{font-size:23px;line-height:1}
+  .carebtn .cname{font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+  .carebtn .cstate{font-size:10px;font-weight:800;color:var(--ink-3);letter-spacing:-.2px}
+  .carebtn.done{background:var(--green-soft);border-color:#D5E4C8}
+  .carebtn.done .cname,.carebtn.done .cstate{color:var(--green)}
+  .caresum{
+    margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:#F7F1E6;border:1px solid #EEE3D2;border-radius:14px;padding:10px 12px;
+    font-size:12px;font-weight:800;color:#7A5436;letter-spacing:-.25px;
+  }
+  .caresum .st{color:var(--ink-2);font-weight:700;font-size:11.5px}
+  .careweek{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+  .wk{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .wk .wn{font-size:10px;font-weight:800;color:var(--ink-3)}
+  .wk .wc{
+    width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+    font-size:11px;font-weight:800;background:#F5EFE4;color:var(--ink-3);border:1px solid #EDE5D6;
+  }
+  .wk .wc.part{background:#FBF1DF;color:#946222;border-color:#EFDCBC}
+  .wk .wc.full{background:var(--green-soft);color:var(--green);border-color:#D5E4C8}
+  .wk .wc.today{box-shadow:0 0 0 2px rgba(201,174,144,.5)}
+  .bathinfo{margin:6px 0 10px;font-size:12.5px;color:var(--ink-2);line-height:1.6;letter-spacing:-.25px}
+  .bathrow{display:flex;gap:8px;align-items:center}
+  .bathrow input[type=date]{
+    flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;background:#FFFDF9;
+    padding:10px 12px;font-family:inherit;font-size:13px;color:var(--ink);outline:none;
+  }
+  .bathrow input[type=date]:focus{border-color:var(--wood-soft);box-shadow:0 0 0 3px rgba(201,174,144,.22)}
+  .bathbadge{color:var(--green)!important;background:var(--green-soft);border:1px solid #D9E6CD;border-radius:999px;padding:3px 9px}
+  .bathmsg{margin-top:8px;font-size:11.5px;font-weight:700;color:#A9522C;letter-spacing:-.25px}
+
   /* ---------- memo ---------- */
   textarea{
     width:100%;min-height:78px;resize:vertical;
@@ -328,8 +368,9 @@
       <div class="status"><span class="dot"></span>가동중</div>
     </div>
     <nav class="tabs" role="tablist" aria-label="비서실 메뉴">
-      <button class="tab" role="tab" aria-selected="true" data-tab="map"><span class="ico">🗺️</span>오피스 맵</button>
+      <button class="tab" role="tab" aria-selected="true" data-tab="map"><span class="ico">🗺️</span>오피스</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="cal"><span class="ico">📅</span>캘린더</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="care"><span class="ico">🐶</span>케어</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="meeting"><span class="ico">💬</span>회의실</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="work"><span class="ico">📋</span>작업실</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="status"><span class="ico">📊</span>비서현황</button>
@@ -416,6 +457,30 @@
     <div class="card tight upcoming">
       <div class="sec-head" style="margin-top:2px"><h3>다가오는 일정</h3><span>누르면 이동</span></div>
       <div id="upcoming-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= 케어 ================= -->
+  <section class="tabpanel" id="panel-care" role="tabpanel">
+    <div class="card">
+      <span class="eyebrow">🐶 반려견 케어</span>
+      <h2 class="big">오늘 케어 체크</h2>
+      <p class="sub">툭 누르면 체크돼요. 자정이 지나면 오늘 체크는 새로 시작하고, 기록은 이 기기에만 저장돼요.</p>
+      <div class="caregrid" id="care-checks"></div>
+      <div class="caresum"><span id="care-today">오늘 0/3</span><span class="st" id="care-streak">–</span></div>
+      <div class="careweek" id="care-week"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head" style="margin-top:2px"><h3>🛁 마지막 목욕일</h3><span id="bath-dday" class="bathbadge">기록 없음</span></div>
+      <p class="bathinfo" id="bath-info">아래 버튼으로 오늘 날짜를 기록해 보세요.</p>
+      <div class="bathrow">
+        <input type="date" id="bath-date" aria-label="마지막 목욕일">
+        <button class="btn" id="bath-save">저장</button>
+      </div>
+      <div class="btnrow"><button class="btn" id="bath-today">오늘 목욕했어요 🛁</button></div>
+      <div class="bathmsg" id="bath-msg"></div>
+      <div class="note">🐾 기록은 은지님 기기 브라우저(localStorage)에만 저장되고 어디로도 전송되지 않아요.</div>
     </div>
   </section>
 
@@ -882,6 +947,134 @@ function shiftMonth(delta){
 document.getElementById("cal-prev").addEventListener("click", ()=>shiftMonth(-1));
 document.getElementById("cal-next").addEventListener("click", ()=>shiftMonth(1));
 renderCal();
+
+/* ============ 반려견 케어 ============ */
+const CARE_KEY = "eunji-care-v1";
+const CARE_ITEMS = [
+  {k:"walk", emo:"🐾", name:"산책"},
+  {k:"teeth", emo:"🪥", name:"양치"},
+  {k:"supp", emo:"💊", name:"영양제"}
+];
+const careChecksEl = document.getElementById("care-checks");
+const careTodayEl = document.getElementById("care-today");
+const careStreakEl = document.getElementById("care-streak");
+const careWeekEl = document.getElementById("care-week");
+const bathDdayEl = document.getElementById("bath-dday");
+const bathInfoEl = document.getElementById("bath-info");
+const bathDateEl = document.getElementById("bath-date");
+const bathMsgEl = document.getElementById("bath-msg");
+
+function loadCare(){
+  try{
+    const raw = localStorage.getItem(CARE_KEY);
+    const o = raw ? JSON.parse(raw) : null;
+    return {
+      days: (o && o.days && typeof o.days === "object") ? o.days : {},
+      bath: (o && typeof o.bath === "string") ? o.bath : null
+    };
+  }catch(e){ return {days:{}, bath:null}; }
+}
+function saveCare(o){
+  try{ localStorage.setItem(CARE_KEY, JSON.stringify(o)); }catch(e){}
+}
+function careCount(days, iso){
+  const m = days[iso] || {};
+  return CARE_ITEMS.filter(it => m[it.k]).length;
+}
+function careAllDone(days, iso){ return careCount(days, iso) === CARE_ITEMS.length; }
+
+function renderCare(){
+  const data = loadCare();
+  const tISO = isoOf(new Date());
+  const tm = data.days[tISO] || {};
+
+  careChecksEl.innerHTML = CARE_ITEMS.map(it => {
+    const on = !!tm[it.k];
+    return '<button class="carebtn'+(on?" done":"")+'" data-k="'+it.k+'" aria-pressed="'+(on?"true":"false")+'">'+
+      '<span class="cemo">'+it.emo+'</span><span class="cname">'+it.name+'</span>'+
+      '<span class="cstate">'+(on?"완료 ✓":"눌러서 체크")+'</span></button>';
+  }).join("");
+  careChecksEl.querySelectorAll(".carebtn").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const d = loadCare();
+      const t = isoOf(new Date());
+      const m = Object.assign({}, d.days[t] || {});
+      const k = b.dataset.k;
+      if(m[k]) delete m[k]; else m[k] = true;
+      d.days[t] = m;
+      // 60일이 지난 기록은 정리
+      const keepFrom = isoOf(new Date(Date.now() - 60*86400000));
+      Object.keys(d.days).forEach(day => { if(day < keepFrom) delete d.days[day]; });
+      saveCare(d);
+      renderCare();
+    });
+  });
+
+  const done = careCount(data.days, tISO);
+  careTodayEl.textContent = "오늘 "+done+"/"+CARE_ITEMS.length;
+
+  let d0 = new Date();
+  if(!careAllDone(data.days, tISO)) d0.setDate(d0.getDate()-1);
+  let streak = 0;
+  while(streak < 400 && careAllDone(data.days, isoOf(d0))){
+    streak++;
+    d0.setDate(d0.getDate()-1);
+  }
+  if(careAllDone(data.days, tISO)){
+    careStreakEl.textContent = streak ? "🔥 "+streak+"일 연속" : "🔥 오늘부터 시작";
+  }else{
+    careStreakEl.textContent = streak ? "🔥 어제까지 "+streak+"일 연속" : "🔥 오늘부터 다시";
+  }
+
+  let wk = "";
+  for(let i=6;i>=0;i--){
+    const dt = new Date();
+    dt.setDate(dt.getDate()-i);
+    const k = isoOf(dt);
+    const cnt = careCount(data.days, k);
+    const cls = cnt === CARE_ITEMS.length ? "full" : (cnt > 0 ? "part" : "");
+    wk += '<div class="wk"><span class="wn">'+CAL_DOW[dt.getDay()]+'</span>'+
+      '<span class="wc '+cls+(k===tISO?" today":"")+'">'+(cnt ? cnt : "·")+'</span></div>';
+  }
+  careWeekEl.innerHTML = wk;
+}
+
+function renderBath(){
+  const d = loadCare();
+  if(!d.bath){
+    bathDdayEl.textContent = "기록 없음";
+    bathInfoEl.textContent = "아래 버튼으로 오늘 날짜를 기록해 보세요.";
+    return;
+  }
+  const n = Math.round((parseISO(isoOf(new Date())) - parseISO(d.bath)) / 86400000);
+  const dd = d.bath.slice(5,7)+"."+d.bath.slice(8,10);
+  bathDdayEl.textContent = "D+"+n+"일째";
+  bathInfoEl.textContent = n === 0
+    ? "마지막 목욕 "+dd+" · 오늘 목욕했어요 🛁"
+    : "마지막 목욕 "+dd+" · 목욕한 지 "+n+"일 지났어요";
+}
+
+document.getElementById("bath-today").addEventListener("click", ()=>{
+  const d = loadCare();
+  d.bath = isoOf(new Date());
+  saveCare(d);
+  bathDateEl.value = d.bath;
+  bathMsgEl.textContent = "";
+  renderBath();
+});
+document.getElementById("bath-save").addEventListener("click", ()=>{
+  const v = bathDateEl.value;
+  if(!v){ bathMsgEl.textContent = "날짜를 먼저 골라 주세요."; return; }
+  if(v > isoOf(new Date())){ bathMsgEl.textContent = "오늘 이후 날짜는 기록할 수 없어요."; return; }
+  const d = loadCare();
+  d.bath = v;
+  saveCare(d);
+  bathMsgEl.textContent = "";
+  renderBath();
+});
+
+renderCare();
+renderBath();
 
 /* ============ bottom sheet ============ */
 const scrim = document.getElementById("scrim");
