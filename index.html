@@ -528,7 +528,7 @@
     <div class="card">
       <span class="eyebrow">🧊 냉장고 정리판</span>
       <h2 class="big">먼저 먹을 것부터</h2>
-      <p class="sub">소비기한이 가까운 순서로 자동 정렬돼요. 다 먹은 건 바로 빼고, 필요한 건 장보기에 담아 두세요.</p>
+      <p class="sub">소비기한이 가까운 순서로 자동 정렬돼요. 처음에는 예시 품목이 몇 개 담겨 있으니 실제 냉장고에 맞게 고치거나 지워 주세요.</p>
     </div>
 
     <div class="card">
@@ -1123,6 +1123,7 @@ function renderCare(){
 
 function renderBath(){
   const d = loadCare();
+  if(document.activeElement !== bathDateEl) bathDateEl.value = d.bath || "";
   if(!d.bath){
     bathDdayEl.textContent = "기록 없음";
     bathInfoEl.textContent = "아래 버튼으로 오늘 날짜를 기록해 보세요.";
