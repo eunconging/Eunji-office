@@ -88,18 +88,20 @@
 
   /* ---------- tabs ---------- */
   .tabs{
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
     padding:10px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px;
   }
   .tab{
     border:1px solid var(--line);background:#FFFDF9;color:var(--ink-2);
-    border-radius:12px;padding:7px 2px;min-width:0;
-    display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;
-    font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.45px;white-space:nowrap;
+    border-radius:11px;padding:6px 1px 5px;min-width:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-family:inherit;font-size:9.5px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;
     box-shadow:0 2px 6px rgba(91,59,37,.05);cursor:pointer;
     transition:background .18s,color .18s,transform .12s,border-color .18s;
   }
-  .tab .ico{font-size:14px;line-height:1}
+  .tab .ico{font-size:15px;line-height:1;
+    width:24px;height:22px;display:grid;place-items:center;border-radius:7px}
+  .tab[aria-selected="true"] .ico{background:rgba(255,247,236,.16)}
   .tab:active{transform:scale(.97)}
   .tab[aria-selected="true"]{
     background:linear-gradient(160deg,#6B4529,#4F3220);
@@ -177,6 +179,7 @@
   }
   .item .when.dark{color:#7A5436;background:#F6EDDF;border-color:#EBDCC4}
   .item .when.hot{color:#A9522C;background:#FBEAE1;border-color:#F3D5C6}
+  .item .when.stock{color:#3E6285;background:#E9F0F7;border-color:#CFDEEC}
 
   /* ---------- schedule cards ---------- */
   .sched{
@@ -241,6 +244,7 @@
   .d-hot{background:#C4622D}
   .d-go{background:#5C8A44}
   .d-cal{background:#B08A5A}
+  .d-stock{background:#4C6B8A}
   .legend{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;padding:11px 2px 2px;font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:-.25px}
   .legend i{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:1px}
   .daycard .sec-head{margin:0 2px 6px}
@@ -414,6 +418,64 @@
     text-align:center;font-size:11px;color:var(--ink-3);line-height:1.7;padding:22px 10px 8px;letter-spacing:-.2px;
   }
 
+  /* ---------- 시황 ---------- */
+  .mkhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .mkhead .tb{font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:-.25px;white-space:nowrap}
+  .mk-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  .mk{
+    background:#FFFDF9;border:1px solid var(--line);border-radius:16px;padding:11px 12px;
+    box-shadow:0 2px 8px rgba(91,59,37,.05);
+  }
+  .mk .n{font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.3px}
+  .mk .v{font-size:16.5px;font-weight:800;letter-spacing:-.6px;color:var(--wood);margin-top:5px;line-height:1.2}
+  .mk .c{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:11px;font-weight:800;letter-spacing:-.3px;flex-wrap:wrap}
+  .mk .c .p{padding:2px 7px;border-radius:999px;white-space:nowrap}
+  .mk .c.up .p{color:#A9522C;background:#FBEAE1;border:1px solid #F3D5C6}
+  .mk .c.down .p{color:#3E6285;background:#E9F0F7;border:1px solid #CFDEEC}
+  .mk .c .a{color:var(--ink-3);font-weight:700}
+  .mk .d{margin-top:5px;font-size:10.5px;color:var(--ink-3);font-weight:700;letter-spacing:-.2px;line-height:1.45}
+  .mkup{color:#A9522C}
+  .mkdown{color:#3E6285}
+  .sumlist{margin:6px 0 0;padding:0;list-style:none}
+  .sumlist li{position:relative;padding:0 0 0 14px;margin-top:9px;font-size:12.8px;color:var(--ink-2);line-height:1.64;letter-spacing:-.25px}
+  .sumlist li:first-child{margin-top:2px}
+  .sumlist li:before{content:"";position:absolute;left:1px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--wood-soft)}
+  .wkrow{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 0;border-top:1px dashed #EDE5D6}
+  .wkrow:first-of-type{border-top:0;padding-top:2px}
+  .wkrow .wl{font-size:12.5px;font-weight:800;color:var(--wood-2);letter-spacing:-.3px;white-space:nowrap;flex:0 0 auto}
+  .wkrow .wt{flex:1;min-width:0;font-size:12.3px;color:var(--ink-2);letter-spacing:-.25px;line-height:1.5;text-align:right}
+  .srcnote{margin:10px 0 0;font-size:10.5px;color:var(--ink-3);line-height:1.6;letter-spacing:-.2px}
+
+  /* ---------- 교육 ---------- */
+  .edu{
+    display:block;text-decoration:none;color:inherit;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:13px 15px;box-shadow:var(--shadow);margin:10px 0;
+    transition:transform .12s ease,box-shadow .16s ease,border-color .16s ease;
+  }
+  .edu:active{transform:scale(.99);border-color:var(--wood-soft)}
+  .edu .top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .ebadge{
+    display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 9px;
+    font-size:10.5px;font-weight:800;letter-spacing:-.2px;
+    background:var(--amber-soft);color:#7A5436;border:1px solid #EBDCC4;
+  }
+  .ebadge.ai{background:#EDF2E4;color:#4E7A3C;border-color:#D8E5CB}
+  .ebadge.money{background:#FBEAE1;color:#A9522C;border-color:#F3D5C6}
+  .ebadge.it{background:#E9F0F7;color:#3E6285;border-color:#CFDEEC}
+  .ebadge.ted{background:#F1EBF7;color:#6A4E86;border-color:#DFD3EC}
+  .ebadge.beauty{background:#FCEBF1;color:#A8506F;border-color:#F3D3DF}
+  .ebadge.side{background:#FBF1DF;color:#946222;border-color:#EFDCBC}
+  .edu .yt{margin-left:auto;font-size:10.5px;font-weight:800;color:#A9522C;letter-spacing:-.2px;white-space:nowrap}
+  .edu .ttl{
+    font-size:13.8px;font-weight:800;letter-spacing:-.4px;line-height:1.45;margin-top:8px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .edu .desc{font-size:12.3px;color:var(--ink-2);line-height:1.6;margin-top:5px;letter-spacing:-.25px}
+  .edu .bot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:8px;border-top:1px dashed #EDE5D6}
+  .edu .ch{font-size:11.3px;font-weight:800;color:var(--wood-2);letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .edu .meta{font-size:10.5px;color:var(--ink-3);font-weight:700;white-space:nowrap;flex:0 0 auto}
+
   /* ---------- bottom sheet ---------- */
   .scrim{
     position:fixed;inset:0;background:rgba(47,38,32,.42);backdrop-filter:blur(2px);
@@ -550,6 +612,8 @@
       <button class="tab" role="tab" aria-selected="false" data-tab="work"><span class="ico">📋</span>작업실</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="status"><span class="ico">📊</span>비서현황</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="memo"><span class="ico">📝</span>메모</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="market"><span class="ico">📈</span>시황</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="edu"><span class="ico">🎓</span>교육</button>
     </nav>
   </header>
 
@@ -610,6 +674,7 @@
         <span><i class="d-hot"></i>마감 · 소멸</span>
         <span><i class="d-go"></i>발표</span>
         <span><i class="d-cal"></i>발송 · 일정</span>
+        <span><i class="d-stock"></i>📈 주식</span>
       </div>
     </div>
 
@@ -626,7 +691,7 @@
         <span class="chip on">🎉 11:00 발표 확인</span>
         <span class="chip on">🎁 13:00 체험단·래플</span>
       </div>
-      <div class="note">🟠 마감·소멸은 놓치면 바로 손해, 🟢 발표는 당첨 확인, 🟤 발송·기타 일정이에요.</div>
+    <div class="note">🟠 마감·소멸은 놓치면 바로 손해, 🟢 발표는 당첨 확인, 🟤 발송·기타 일정, 🔵 📈 주식은 미국·국내 증시 주요일정이에요.</div>
     </div>
 
     <div class="card tight upcoming">
@@ -785,6 +850,66 @@
     <div class="empty" id="memo-empty">아직 적어 둔 메모가 없어요</div>
   </section>
 
+  <!-- ================= 시황 ================= -->
+  <section class="tabpanel" id="panel-market" role="tabpanel">
+    <div class="card">
+      <div class="mkhead">
+        <span class="eyebrow">📈 오늘의 시황</span>
+        <span class="tb" id="mk-asof">–</span>
+      </div>
+      <h2 class="big" id="mk-head">오늘의 증시 한 줄</h2>
+      <p class="sub">국내·미국 대표 지수와 환율을 한 판에 모았어요. 수치는 조회 시점의 실제 시세입니다.</p>
+    </div>
+
+    <div class="card tight">
+      <div class="sec-head" style="margin-top:2px"><h3>지수 · 환율</h3><span id="mk-quote-time">–</span></div>
+      <div class="mk-grid" id="mk-indices"></div>
+      <div class="sec-head"><h3>수급</h3><span>코스피</span></div>
+      <div class="chips" id="mk-flows" style="margin-top:2px"></div>
+      <div class="srcnote" id="mk-flows-note"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head" style="margin-top:2px"><h3>오늘 시황 핵심</h3><span>3~4줄 요약</span></div>
+      <ul class="sumlist" id="mk-summary"></ul>
+    </div>
+
+    <div class="card tight">
+      <div class="sec-head" style="margin-top:2px"><h3>이번 주 주식 일정</h3><span>한국시간</span></div>
+      <div id="mk-week"></div>
+      <div class="note">📅 12월 주요 일정은 캘린더 탭에 📈 주식 배지로 표시해 두었어요.</div>
+    </div>
+
+    <div class="card tight">
+      <div class="sec-head" style="margin-top:2px"><h3>출처</h3><span id="mk-updated">–</span></div>
+      <div class="srcnote" id="mk-sources"></div>
+      <div class="note">이 판은 <b>data.json</b>에서 읽어 옵니다. 파일만 고쳐 올리면 내일 시황으로 바뀌어요.</div>
+    </div>
+  </section>
+
+  <!-- ================= 교육 ================= -->
+  <section class="tabpanel" id="panel-edu" role="tabpanel">
+    <div class="card">
+      <span class="eyebrow">🎓 오늘의 교육</span>
+      <h2 class="big">오늘의 추천 영상</h2>
+      <p class="sub">AI 활용 · 경제 · IT · 교양 · 창업까지, 지금 볼 만한 영상을 골라 담았어요. 카드를 누르면 유튜브로 바로 넘어갑니다.</p>
+      <div class="chips">
+        <span class="chip on">🤖 AI 활용</span>
+        <span class="chip on">💰 경제·재테크</span>
+        <span class="chip">💻 IT 신기술</span>
+        <span class="chip">🎤 TED·교양</span>
+        <span class="chip">💅 뷰티·창업</span>
+      </div>
+    </div>
+
+    <div class="sec-head"><h3>추천 영상</h3><span id="edu-asof">–</span></div>
+    <div id="edu-list"></div>
+
+    <div class="card tight">
+      <div class="note" id="edu-note">영상 정보를 확인하는 중이에요.</div>
+    </div>
+  </section>
+
   <footer>
     은지 비서실 · 피클 본부<br>
     홈 화면에 추가하면 앱처럼 열려요 · 개인정보 보호를 위해 상세 계정·연락처·결제 정보는 담지 않았어요.
@@ -813,7 +938,7 @@ const PARTS = {
     ico:"🎯", name:"지휘실", sub:"피클 총괄 · 전체 조율",
     items:[
       {ic:"🗂️", t:"오늘의 지휘", d:"자동 루틴 4개 모두 정상 가동 중이에요. 새로 확인된 건 회의실에 올려 두었습니다.", w:"가동중", cls:"when"},
-      {ic:"⏰", t:"가장 급한 것", d:"11-30(월) 소바바 빠삭 발송 · 12:00 래플 3건 발표 · 무신사머니 마감이 하루에 몰려 있어요. 캘린더 탭에 날짜별로 정리해 뒀습니다.", w:"11-30", cls:"when hot"},
+      {ic:"⏰", t:"가장 급한 것", d:"오늘(12-01)은 18:00 크림 100원 드로우 발표와 글로우픽 체험 KIT 마감이 있어요. 12-10에는 네일 발표와 FOMC·네 마녀의 날이 겹칩니다.", w:"12-01", cls:"when hot"},
       {ic:"📮", t:"배송 추적", d:"카카오 당첨 발난로가 배송 예정일(11-27)까지 배송중 상태로 멈춰 있어요. 계속 안 움직이면 판매처에 문의할게요.", w:"확인 중", cls:"when dark"},
       {ic:"🧾", t:"후기 마감", d:"무신사 후드는 11-27 등록을 마쳤고, 카카오 발난로 후기가 12-12까지예요. 사진과 초안은 준비되어 있습니다.", w:"12-12", cls:"when"}
     ]
@@ -821,7 +946,7 @@ const PARTS = {
   meeting:{
     ico:"🏛️", name:"대회의실", sub:"주요 안건 브리핑 · 결정 대기",
     items:[
-      {ic:"🍗", t:"CJ더마켓 · 소바바 빠삭", d:"당첨 확인. 주문배송조회에 잡혀 있고 11-30(월) 발송 예정이에요. 도착하면 바로 후기 준비할게요.", w:"11-30 발송", cls:"when"},
+      {ic:"🍗", t:"CJ더마켓 · 소바바 빠삭", d:"당첨 확인 · 11-30(월) 발송 예정이었어요. 도착하면 바로 후기 준비할게요.", w:"발송 확인", cls:"when"},
       {ic:"🔥", t:"카카오 · 스누피 온열 발난로", d:"첫 당첨 상품인데 배송 예정일인 11-27 밤까지 배송중에서 안 움직였어요. 판매처 문의 여부를 정해 주세요.", w:"문의 대기", cls:"when hot"},
       {ic:"🚗", t:"자동차보험 12-11 만기", d:"10개사 비교를 해 두었고, 삼성화재·KB손보 다이렉트는 포인트 7,000원 혜택이 있어요. 진행하려면 본인인증 1회가 필요합니다.", w:"12-11", cls:"when"},
       {ic:"🪪", t:"착한운전 마일리지 신청", d:"과태료 2건을 모두 완납해서 이제 신청할 수 있어요. 간편인증 1회만 승인해 주시면 접수합니다.", w:"신청 대기", cls:"when dark"}
@@ -831,10 +956,10 @@ const PARTS = {
     ico:"🎁", name:"체험단·래플", sub:"신청 · 당첨 · 후기",
     items:[
       {ic:"🛍️", t:"카카오 선물하기", d:"누적 423건 응모 · 당첨 1건. 위시 정리와 신규 응모를 계속 돌리고 있어요.", w:"423건", cls:"when"},
-      {ic:"🎟️", t:"진행 중 래플 3건", d:"톰브라운 · 스톤아일랜드 · 슈프림×MM6, 11-30 12:00 발표예요.", w:"11-30 12:00", cls:"when hot"},
+      {ic:"🎟️", t:"래플 3건 결과 확인", d:"톰브라운 · 스톤아일랜드 · 슈프림×MM6, 11-30 12:00 발표분이에요. 당첨 여부를 정리해서 알려 드릴게요.", w:"확인 중", cls:"when dark"},
       {ic:"💳", t:"크림 100원 드로우 3건", d:"12-01 18:00 발표. 소액이라 이미 응모 완료했어요.", w:"12-01", cls:"when"},
-      {ic:"📦", t:"SSG · 디너의여왕", d:"SSG는 진쌍화차 12-03 · 룸스프레이 11-30 발표, 디너의여왕은 12-04에 5건 · 12-07에 이탈리코 커피머신 발표예요.", w:"12-07", cls:"when"},
-      {ic:"🏆", t:"공모전", d:"교육부 AI 플랫폼 명칭 2건이 11-30 발표예요. 나머지 11월 응모분은 모두 미당첨으로 마무리됐어요.", w:"11-30", cls:"when dark"}
+      {ic:"📦", t:"SSG · 디너의여왕", d:"SSG는 진쌍화차 12-03 발표, 디너의여왕은 12-04에 5건 · 12-07에 이탈리코 커피머신 발표예요.", w:"12-07", cls:"when"},
+      {ic:"🏆", t:"공모전", d:"교육부 AI 플랫폼 명칭 2건은 11-30 발표분을 확인 중이고, 12-07에는 2027 KSPO·KIND 슬로건 공모전 발표가 있어요.", w:"12-07", cls:"when dark"}
     ]
   },
   point:{
@@ -861,14 +986,13 @@ const PARTS = {
       {ic:"🪪", t:"운전면허 갱신 · 적성검사", d:"연내 처리가 필요한 항목이에요. 증명사진 1장만 주시면 온라인 접수까지 대행할게요.", w:"연내", cls:"when"},
       {ic:"🏛️", t:"국민취업지원제도", d:"2유형은 지금 가능하지만 3년 재참여 제한이 있고, 1유형(월 60만 원×6개월)은 2027-05-10 이후 신청할 수 있어요. 어느 쪽으로 갈지 정해 주세요.", w:"선택 대기", cls:"when dark"},
       {ic:"🎫", t:"내일배움카드", d:"정부지원 직업훈련 계좌로 확인했어요. 학원 훈련비에 쓸 수 있고 국민취업지원제도와 병행도 됩니다.", w:"확인 완료", cls:"when"},
-      {ic:"🌱", t:"대구 지원사업", d:"청년 면접비 지원(5만 원)이 11-30 마감인데 예산 소진 여부가 확인되지 않았어요. 음식물처리기 지원사업은 2027-02 공고를 기다립니다.", w:"확인 중", cls:"when dark"}
+      {ic:"🌱", t:"대구 지원사업", d:"청년 면접비 지원(5만 원)은 11-30 접수가 마감됐어요. 음식물처리기 지원사업은 2027-02 공고를 기다립니다.", w:"마감", cls:"when dark"}
     ]
   },
   care:{
     ico:"📅", name:"일정·케어", sub:"12월 일정 · 생활 루틴",
     items:[
-      {ic:"🗓️", t:"11-30 (월)", d:"소바바 빠삭 발송 · 래플 3건 12:00 · 교육부 공모전 11:00 · 무신사머니 마감까지 하루에 몰려 있어요.", w:"7건", cls:"when hot"},
-      {ic:"🧊", t:"12-01 (화)", d:"크림 100원 드로우 발표 18:00 · 글로우픽 체험 KIT 마감.", w:"12-01", cls:"when"},
+      {ic:"🗓️", t:"12-01 (화)", d:"크림 100원 드로우 발표 18:00 · 글로우픽 어워드 체험 KIT 마감이에요. 12-10에는 네일 발표에 FOMC·네 마녀의 날까지 겹칩니다.", w:"2건", cls:"when hot"},
       {ic:"🧪", t:"12-02~03", d:"네이버 무료체험 닥터올가·닥터펩티 발표, 후르디아 마스크 발표, SSG 진쌍화차 발표.", w:"12-03", cls:"when"},
       {ic:"🍠", t:"12-04~07", d:"디너의여왕 5건 발표에 이어 이탈리코 커피머신·과일나라 때필링 발표.", w:"12-07", cls:"when"},
       {ic:"💅", t:"12-10 (목)", d:"네일 실기 합격 발표. 발표 나오면 바로 알려 드릴게요.", w:"12-10", cls:"when hot"},
@@ -913,19 +1037,21 @@ const STATUS = [
   {h:"💰 포인트", v:"약 11,800P", n:"W컨셉 3,800P · 리뷰 적립 6,090원"},
   {h:"💅 네일", v:"발표 "+dLabel("2026-12-10"), n:"12-10 합격자 발표 대기"},
   {h:"📋 행정", v:"12-11 만기", n:"자동차보험 비교 완료 · 결정 대기"},
-  {h:"📅 일정", v:"11-30 집중", n:"발송·발표·마감 7건이 같은 날 몰려 있어요"},
+  {h:"📅 일정", v:"12-01 · 2건", n:"오늘 발표·마감 2건 · 12-10에 네일 발표와 FOMC가 겹쳐요"},
   {h:"🐾 케어", v:"매일 루틴", n:"산책 · 식사 · 브리핑"}
 ];
 
 const DDAYS = [
-  {l:"소바바 빠삭 발송 · 래플 3건 발표", iso:"2026-11-30"},
   {l:"크림 100원 드로우 발표", iso:"2026-12-01"},
   {l:"후르디아 · SSG 진쌍화차 발표", iso:"2026-12-03"},
+  {l:"미국 11월 고용보고서", iso:"2026-12-04"},
   {l:"디너의여왕 5건 발표", iso:"2026-12-04"},
   {l:"이탈리코 · 과일나라 발표", iso:"2026-12-07"},
+  {l:"FOMC · 네 마녀의 날 · CPI", iso:"2026-12-10"},
   {l:"네일 실기 합격자 발표", iso:"2026-12-10"},
   {l:"자동차보험 만기", iso:"2026-12-11"},
-  {l:"카카오 발난로 후기 마감", iso:"2026-12-12"}
+  {l:"카카오 발난로 후기 마감", iso:"2026-12-12"},
+  {l:"연말 폐장일 · 배당락 마무리", iso:"2026-12-30"}
 ];
 
 /* ============ 탭 ============ */
@@ -1013,6 +1139,121 @@ DDAYS.forEach(d=>{
   document.getElementById("todaylabel2").textContent = s;
 })();
 
+/* ============ 시황 · 교육 (data.json) ============ */
+/* 매일 갱신할 때는 data.json만 고쳐서 올리면 됩니다. 아래는 네트워크가 막혔을 때 쓰는 기본값이에요. */
+const DATA_JSON = "data.json?v=dec1";
+
+const MARKET_FALLBACK = {
+  "asof": "2026-12-01 11:30 무렵 장중",
+  "quoteTime": "2026-12-01 11:38 기준",
+  "headline": "증안펀드 기대 + 뉴욕 AI주 강세로 코스피 5,300선 회복",
+  "indices": [
+    { "name": "코스피", "value": "5,372.44", "chg": "+151.27", "pct": "+2.90%", "dir": "up", "note": "4거래일 연속 상승 · 장중 5,370선" },
+    { "name": "코스닥", "value": "744.83", "chg": "+8.28", "pct": "+1.12%", "dir": "up", "note": "반도체·기계·전기전자 강세" },
+    { "name": "나스닥", "value": "24,479.21", "chg": "+349.71", "pct": "+1.45%", "dir": "up", "note": "11-30 마감 · 11월 월간 -3.8%" },
+    { "name": "S&P500", "value": "7,344.73", "chg": "+47.24", "pct": "+0.65%", "dir": "up", "note": "11-30 마감 · 11월 월간 -3.1%" },
+    { "name": "다우", "value": "50,823.73", "chg": "+48.79", "pct": "+0.10%", "dir": "up", "note": "11-30 마감 · 11월 월간 -1.8%" },
+    { "name": "원/달러", "value": "1,324.6원", "chg": "-0.2원", "pct": "원화 강세", "dir": "down", "note": "11:34 기준 · 전일 주간 종가 1,324.8원" }
+  ],
+  "flows": [
+    { "k": "외국인", "v": "+5,101억", "dir": "up" },
+    { "k": "기관", "v": "-3,037억", "dir": "down" },
+    { "k": "개인", "v": "-5,741억", "dir": "down" }
+  ],
+  "flowsNote": "코스피 투자주체별 순매수(11:37 기준 · 서울경제 마켓시그널)",
+  "summary": [
+    "코스피는 증안펀드 규모 확대 기대와 간밤 뉴욕증시 AI주 강세에 힘입어 4거래일 연속 올라 장중 2%대 강세를 이어갔어요. 외국인이 5,100억 원대 순매수로 지수를 끌었고 개인·기관은 팔았습니다.",
+    "코스닥도 1%대 상승해 744선을 회복했어요. 업종별로는 기계·전기전자·건설·보험이 강했고 오락·문화, 운수창고, 음식료는 약했습니다.",
+    "간밤 뉴욕 3대 지수는 AI 반도체 랠리로 일제히 올랐지만(나스닥 +1.45%), 11월 한 달로 보면 나스닥 -3.8% · S&P500 -3.1% · 다우 -1.8%로 모두 하락 마감했어요.",
+    "11월 수출은 1,216억 달러(+100.2%)로 월 기준 역대 최대, 반도체 수출이 265% 급증했습니다. 원/달러는 1,320원대 초반까지 내려왔어요."
+  ],
+  "week": [
+    { "d": "12.02 (수) 00:00", "t": "미국 JOLTS 구인·이직 보고서(10월분)" },
+    { "d": "12.04 (금) 22:30", "t": "미국 11월 고용보고서 (비농업 일자리·실업률)" },
+    { "d": "12.10 (목) 04:00", "t": "12월 FOMC 금리 결정 + 점도표 (기자회견 04:30)" },
+    { "d": "12.10 (목) 22:30", "t": "미국 11월 CPI 소비자물가" }
+  ],
+  "sources": [
+    "한국거래소 · 유안타증권 12-01 장중 시세",
+    "서울경제 마켓시그널 12-01 11:37 (20분 지연)",
+    "연합뉴스 12-01 07:03 뉴욕증시 마감",
+    "산업통상부 2026년 11월 수출입 동향 (12-01 09:00 발표)"
+  ]
+};
+
+const EDU_FALLBACK = {
+  "asof": "2026-12-01 기준 · 최근 올라온 영상",
+  "note": "제목·채널·재생시간은 2026-12-01 유튜브에서 직접 확인했어요. 카드를 누르면 유튜브 앱이나 새 탭에서 열립니다.",
+  "videos": [
+    { "cat": "AI 활용", "title": "챗GPT Work 상위 1% 활용법 · 나만의 AI 직원 3명 만들기", "ch": "진한별의 AI 연구소", "desc": "챗GPT 워크 기능으로 내 업무를 대신할 AI 직원 3명을 만드는 과정을 13분에 정리했어요.", "meta": "조회 6.4만 · 1개월 전 · 13:46", "url": "https://www.youtube.com/watch?v=SD4TsmM6N5g" },
+    { "cat": "AI 활용", "title": "클로드만 쓰던 제가 다시 챗GPT를 켠 이유 (GPT-6 Astra 직접 써봤습니다)", "ch": "유튜브신쌤", "desc": "새 모델을 직접 써 보고 클로드파가 챗GPT로 돌아온 이유를 짧게 비교해 줍니다.", "meta": "조회 14만 · 2개월 전 · 6:24", "url": "https://www.youtube.com/watch?v=ESOsyhL3Hps" },
+    { "cat": "경제·재테크", "title": "2026년 필수로 모아야 하는 가장 안전한 5가지 자산", "ch": "부자의습관", "desc": "올해 담아 둘 만한 안전 자산 5가지를 47분 특집으로 풀어 줍니다.", "meta": "조회 7.8만 · 4주 전 · 47:49", "url": "https://www.youtube.com/watch?v=Zb1Og7yYirk" },
+    { "cat": "경제·재테크", "title": "2026년이 부자되는 기회라고? 1억을 가장 빠르게 모으는 10가지 방법", "ch": "김짠부", "desc": "1억 모으는 10가지 방법과 재무목표 로드맵 엑셀표를 함께 나눠요.", "meta": "조회 39만 · 10개월 전 · 13:07", "url": "https://www.youtube.com/watch?v=CkB5XjZH_OQ" },
+    { "cat": "IT 신기술", "title": "HBM을 뛰어넘는다? 인간 뇌를 복제한 차세대 반도체", "ch": "YTN 사이언스", "desc": "HBM 다음으로 거론되는 뉴로모픽 반도체 기술을 14분에 소개합니다.", "meta": "조회 6만 · 12일 전 · 14:25", "url": "https://www.youtube.com/watch?v=d-bUGxNTwEw" },
+    { "cat": "TED·교양", "title": "버블이 꺼져도 AI 혁명은 계속된다, 우리에게 남은 마지막 기회 (최재붕)", "ch": "세바시 강연", "desc": "AI 버블 논쟁과 AI 반도체 투자 관점을 성균관대 최재붕 교수가 28분 강연으로 정리했어요.", "meta": "조회 16.7만 · 5일 전 · 28:45", "url": "https://www.youtube.com/watch?v=kGJY-rFpAHs" },
+    { "cat": "뷰티·창업", "title": "퇴사 후 네일샵 창업, 3개월 만에 깨달은 현실", "ch": "러브온팁", "desc": "네일샵을 연 사장님이 초반 3개월에 겪은 현실과 미리 알아야 할 점을 솔직하게 말해요.", "meta": "조회 1.7만 · 1개월 전 · 8:31", "url": "https://www.youtube.com/watch?v=IXO24eItkO8" },
+    { "cat": "부업·수익화", "title": "구독자 0명에서 쇼핑쇼츠로 수익 내는 구조 (26년 최신판)", "ch": "부업노트", "desc": "쇼핑쇼츠 수익화 구조와 영상 1개 만드는 흐름을 27분에 설명합니다.", "meta": "조회 5,033 · 11일 전 · 27:07", "url": "https://www.youtube.com/watch?v=_pPcw2NSKXc" }
+  ]
+};
+
+const EDU_CLS = { "AI 활용":"ai", "경제·재테크":"money", "IT 신기술":"it", "TED·교양":"ted", "뷰티·창업":"beauty", "부업·수익화":"side" };
+
+function renderMarket(m, updated){
+  if(!m) return;
+  const put = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
+  const txt = (id, s) => { const el = document.getElementById(id); if(el) el.textContent = s || ""; };
+  txt("mk-asof", m.asof);
+  txt("mk-quote-time", m.quoteTime);
+  txt("mk-head", m.headline || "오늘의 증시 한 줄");
+  put("mk-indices", (m.indices || []).map(x => {
+    const down = x.dir === "down";
+    return '<div class="mk"><div class="n">' + (x.name || "") + '</div>' +
+      '<div class="v">' + (x.value || "–") + '</div>' +
+      '<div class="c ' + (down ? "down" : "up") + '"><span class="p">' + (down ? "▼" : "▲") + (x.pct ? " " + x.pct : "") + '</span>' +
+      (x.chg ? '<span class="a">' + x.chg + '</span>' : '') + '</div>' +
+      (x.note ? '<div class="d">' + x.note + '</div>' : '') + '</div>';
+  }).join("") || '<div class="empty">시세를 불러오지 못했어요</div>');
+  put("mk-flows", (m.flows || []).map(f =>
+    '<span class="chip">' + f.k + ' <b class="' + (f.dir === "down" ? "mkdown" : "mkup") + '">' + f.v + '</b></span>').join(""));
+  txt("mk-flows-note", m.flowsNote);
+  put("mk-summary", (m.summary || []).map(s => '<li>' + s + '</li>').join(""));
+  put("mk-week", (m.week || []).map(w =>
+    '<div class="wkrow"><span class="wl">' + w.d + '</span><span class="wt">' + w.t + '</span></div>').join(""));
+  txt("mk-updated", updated);
+  put("mk-sources", (m.sources || []).map(s => '· ' + s).join("<br>"));
+}
+
+function renderEdu(e){
+  if(!e) return;
+  const list = document.getElementById("edu-list");
+  if(list){
+    list.innerHTML = (e.videos || []).map(v =>
+      '<a class="edu" href="' + v.url + '" target="_blank" rel="noopener noreferrer">' +
+        '<div class="top"><span class="ebadge ' + (EDU_CLS[v.cat] || "") + '">' + v.cat + '</span>' +
+        '<span class="yt">▶ 유튜브에서 보기</span></div>' +
+        '<div class="ttl">' + v.title + '</div>' +
+        '<div class="desc">' + v.desc + '</div>' +
+        '<div class="bot"><span class="ch">' + v.ch + '</span><span class="meta">' + v.meta + '</span></div>' +
+      '</a>').join("");
+  }
+  const a = document.getElementById("edu-asof");
+  if(a) a.textContent = e.asof || "";
+  const n = document.getElementById("edu-note");
+  if(n) n.textContent = e.note || "";
+}
+
+renderMarket(MARKET_FALLBACK, "2026-12-01 11:38 (KST)");
+renderEdu(EDU_FALLBACK);
+
+(function loadDataJson(){
+  if(typeof fetch !== "function") return;
+  fetch(DATA_JSON, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
+    if(!d) return;
+    if(d.market) renderMarket(d.market, d.updated);
+    if(d.edu) renderEdu(d.edu);
+  }).catch(() => {});
+})();
+
 /* ============ 캘린더 ============ */
 const CAL_DOW = ["일","월","화","수","목","금","토"];
 const CAL_EVENTS = {
@@ -1027,11 +1268,13 @@ const CAL_EVENTS = {
   ],
   "2026-12-01": [
     {ico:"🧊", t:"크림 100원 드로우 3건 발표", d:"18:00 발표 · 칼하트·나이키 ACG·어그 슬리퍼", w:"18:00", cls:"when"},
-    {ico:"💄", t:"글로우픽 어워드 체험 KIT 마감", d:"300명 · 앱에서 신청하는 이벤트예요", w:"마감", cls:"when hot"}
+    {ico:"💄", t:"글로우픽 어워드 체험 KIT 마감", d:"300명 · 앱에서 신청하는 이벤트예요", w:"마감", cls:"when hot"},
+    {ico:"📈", t:"11월 수출입 동향 발표", d:"09:00 발표 · 수출 1,216억 달러(+100.2%) 역대 최대 · 무역수지 486억 달러 흑자", w:"📈 주식", cls:"when stock"}
   ],
   "2026-12-02": [
     {ico:"🧴", t:"네이버 무료체험 닥터올가 발표", d:"AFA 베리어 플루이드 150ml · 10:00 발표", w:"10:00", cls:"when"},
-    {ico:"🧪", t:"네이버 무료체험 닥터펩티 2건 발표", d:"징크 배리어 세럼 · 비타 토닝 세럼 / 11:00", w:"11:00", cls:"when"}
+    {ico:"🧪", t:"네이버 무료체험 닥터펩티 2건 발표", d:"징크 베리어 세럼 · 비타 토닝 세럼 / 11:00", w:"11:00", cls:"when"},
+    {ico:"📈", t:"미국 JOLTS 구인·이직 보고서(10월분)", d:"한국시간 00:00 발표 · 이번 주 고용 지표의 첫 단서", w:"📈 주식", cls:"when stock"}
   ],
   "2026-12-03": [
     {ico:"🌿", t:"네이버 무료체험 후르디아 발표", d:"레티날 360도 볼륨샷 텐션 마스크 1+1 · 09:00", w:"09:00", cls:"when"},
@@ -1039,7 +1282,8 @@ const CAL_EVENTS = {
     {ico:"💅", t:"네일내일 첫리뷰 이벤트 발표", d:"베스트리뷰 2,000P · 포토리뷰 5건으로 자동 응모됐어요", w:"발표", cls:"when dark"}
   ],
   "2026-12-04": [
-    {ico:"🍠", t:"디너의여왕 5건 발표", d:"햇고구마 5kg · 김페스토 · 다이어트 유산균 · 블루베리요거트 · 맥문동 차", w:"발표", cls:"when"}
+    {ico:"🍠", t:"디너의여왕 5건 발표", d:"햇고구마 5kg · 김페스토 · 다이어트 유산균 · 블루베리요거트 · 맥문동 차", w:"발표", cls:"when"},
+    {ico:"📈", t:"미국 11월 고용보고서", d:"한국시간 22:30 발표 · 비농업 일자리·실업률·시간당 임금", w:"📈 주식", cls:"when stock"}
   ],
   "2026-12-05": [
     {ico:"👡", t:"무신사 스부 윈터 샌들 래플 마감", d:"00:00 마감 · 사이즈(245~255)가 안 맞아 응모는 보류했어요", w:"마감", cls:"when hot"}
@@ -1050,19 +1294,42 @@ const CAL_EVENTS = {
     {ico:"🏆", t:"2027 KSPO · KIND 슬로건 공모전 발표", d:"두 공모전 모두 12-07 발표 예정", w:"발표", cls:"when dark"}
   ],
   "2026-12-10": [
-    {ico:"💅", t:"네일 국가고시 실기 합격 발표", d:"11-25 실기 결과 · 나오면 바로 알려 드릴게요", w:"발표", cls:"when hot"}
+    {ico:"💅", t:"네일 국가고시 실기 합격 발표", d:"11-25 실기 결과 · 나오면 바로 알려 드릴게요", w:"발표", cls:"when hot"},
+    {ico:"📈", t:"12월 FOMC 금리 결정 · 점도표", d:"한국시간 04:00 발표(기자회견 04:30) · 올해 마지막 회의", w:"📈 주식", cls:"when stock"},
+    {ico:"📈", t:"선물·옵션 동시만기 '네 마녀의 날'", d:"코스피200 선물·옵션 + 개별주식 선물·옵션 만기 · 장 막판 수급 변동 주의", w:"📈 주식", cls:"when stock"},
+    {ico:"📈", t:"미국 11월 CPI 소비자물가", d:"한국시간 22:30 발표 · 전체 물가와 근원 물가", w:"📈 주식", cls:"when stock"}
   ],
   "2026-12-11": [
-    {ico:"🚗", t:"자동차보험 만기", d:"10개사 비교 완료 · 갱신하려면 본인인증 1회 필요해요", w:"만기", cls:"when hot"}
+    {ico:"🚗", t:"자동차보험 만기", d:"10개사 비교 완료 · 갱신하려면 본인인증 1회 필요해요", w:"만기", cls:"when hot"},
+    {ico:"📈", t:"코스피200·코스닥150 정기변경 반영", d:"지수 구성 종목 변경이 이날부터 적용 · 편입·편출 종목 수급 변동 주의", w:"📈 주식", cls:"when stock"}
   ],
   "2026-12-12": [
     {ico:"🧣", t:"카카오 스누피 온열 발난로 후기 마감", d:"배송이 도착하면 사진과 소감으로 바로 쓸게요", w:"마감", cls:"when hot"}
   ],
+  "2026-12-15": [
+    {ico:"📈", t:"미국 11월 PPI 생산자물가지수", d:"한국시간 22:30 발표 · CPI에 이어 물가 흐름 확인", w:"📈 주식", cls:"when stock"}
+  ],
+  "2026-12-18": [
+    {ico:"📈", t:"미국 네 마녀의 날(분기 동시만기)", d:"미국 지수·개별주식 파생상품 만기가 겹치는 날 · 뉴욕증시 변동성 커져요", w:"📈 주식", cls:"when stock"}
+  ],
   "2026-12-21": [
     {ico:"🧾", t:"네일내일 한달사용 리뷰 열림", d:"재료 주문 3건 · 최대 160원 적립 예정", w:"리뷰", cls:"when dark"}
   ],
+  "2026-12-25": [
+    {ico:"📈", t:"성탄절 휴장 (한국·미국)", d:"코스피·코스닥과 뉴욕증시 모두 쉽니다", w:"📈 주식", cls:"when stock"}
+  ],
+  "2026-12-28": [
+    {ico:"📈", t:"연말 배당 마지막 매수일", d:"12-31 배당기준일 회사 배당을 받으려면 이날 장 마감까지 매수(T+2)", w:"📈 주식", cls:"when stock"}
+  ],
+  "2026-12-29": [
+    {ico:"📈", t:"배당락일", d:"이날부터 산 주식은 올해 결산배당 권리가 없어요 (28일까지 산 주식은 팔아도 배당 유지)", w:"📈 주식", cls:"when stock"}
+  ],
+  "2026-12-30": [
+    {ico:"📈", t:"2026년 증시 폐장일(마지막 거래일)", d:"코스피·코스닥 올해 마지막 정규장이에요", w:"📈 주식", cls:"when stock"}
+  ],
   "2026-12-31": [
-    {ico:"🏛️", t:"과천 도서관 명칭 공모 추첨 발표", d:"추첨 200명 · 5천 원 상품", w:"발표", cls:"when dark"}
+    {ico:"🏛️", t:"과천 도서관 명칭 공모 추첨 발표", d:"추첨 200명 · 5천 원 상품", w:"발표", cls:"when dark"},
+    {ico:"📈", t:"연말 휴장 · 배당기준일", d:"국내 증시 휴장(미국은 정상 거래) · 12월 결산법인 배당기준일", w:"📈 주식", cls:"when stock"}
   ]
 };
 
@@ -1072,6 +1339,7 @@ function parseISO(s){ const p = s.split("-"); return new Date(+p[0], +p[1]-1, +p
 function monthKey(y,m){ return y+"-"+pad2(m+1); }
 function dotClass(cls){
   if(!cls) return "d-go";
+  if(cls.indexOf("stock") >= 0) return "d-stock";
   if(cls.indexOf("hot") >= 0) return "d-hot";
   if(cls.indexOf("dark") >= 0) return "d-cal";
   return "d-go";
